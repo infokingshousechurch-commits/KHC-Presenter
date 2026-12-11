@@ -1,20 +1,11 @@
-name: Build
+name: Build KHC Presenter
+
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os:
-          [
-            windows-latest,
-            macos-latest,
-            ubuntu-latest
-          ]
-
+    runs-on: windows-latest
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v5
@@ -29,3 +20,13 @@ jobs:
 
       - name: Build app
         run: npm run build
+
+      - name: Make Windows installer
+        run: npx electron-builder --config config/building/electron-builder.yaml --win --publish never
+
+      - name: Save installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHC-Presenter-Windows-build${{ github.run_number }}
+          path: dist/*.exe
+          retention-days: 90
