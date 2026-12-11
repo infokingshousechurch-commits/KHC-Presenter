@@ -1,8 +1,6 @@
 name: Release
 on:
-  push:
-    branches:
-      - "main"
+  # KHC: manual only (FreeShow release signing is not used by KHC)
   workflow_dispatch:
 
 jobs:
