@@ -361,9 +361,9 @@ export const previewShortcuts = {
         if (!presentationControllersKeysDisabled()) clearAll()
     },
     F1: () => {
+        // KHC (ProPresenter): F1 = Clear All
         if (get(outLocked)) return
-        clearBackground()
-        timelineRecordingAction.set({ id: "clear_background" })
+        clearAll()
     },
     F2: (e?: any) => {
         if (e?.repeat) return false
@@ -380,19 +380,23 @@ export const previewShortcuts = {
         return true
     },
     F3: () => {
+        // KHC (ProPresenter): F3 = Clear Media
+        if (get(outLocked)) return
+        clearBackground()
+        timelineRecordingAction.set({ id: "clear_background" })
+    },
+    F4: () => {
+        // KHC (ProPresenter): F4 = Clear Props
         if (get(outLocked)) return
         setOutput("overlays", [])
         setOutput("effects", [])
         timelineRecordingAction.set({ id: "clear_overlays" })
     },
-    F4: () => {
+    F5: () => {
+        // KHC (ProPresenter): F5 = Clear Audio
         if (get(outLocked)) return
         clearAudio("", { clearPlaylist: true, clearMicrophones: true, commonClear: true })
         timelineRecordingAction.set({ id: "clear_audio" })
-    },
-    F5: () => {
-        if (!presentationControllersKeysDisabled()) OutputHelper.advanceOutputs()
-        else setOutput("transition", null)
     },
 
     " ": (e: KeyboardEvent) => {
