@@ -30,3 +30,24 @@ jobs:
           name: KHC-Presenter-Windows-build${{ github.run_number }}
           path: dist/*.exe
           retention-days: 90
+
+      - name: Take a screenshot of the app
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "dist/win-unpacked/*.exe" | Where-Object { $_.Name -notmatch "Uninstall" } | Select-Object -First 1
+          Start-Process $exe.FullName
+          Start-Sleep -Seconds 45
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("khc-presenter-screen.png")
+
+      - name: Save screenshot
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHC-Presenter-screenshot-build${{ github.run_number }}
+          path: khc-presenter-screen.png
