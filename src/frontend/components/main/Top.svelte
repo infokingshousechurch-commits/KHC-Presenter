@@ -1,6 +1,6 @@
 <script lang="ts">
     import { slide } from "svelte/transition"
-    import { activeEdit, activePage, activeProfile, activeProject, activeShow, cloudUsers, dictionary, drawSettings, drawTool, os, outputDisplay, outputs, paintCache, profiles, saved, settingsTab, shows } from "../../stores"
+    import { activeDrawerTab, drawer, activeEdit, activePage, activeProfile, activeProject, activeShow, cloudUsers, dictionary, drawSettings, drawTool, os, outputDisplay, outputs, paintCache, profiles, saved, settingsTab, shows } from "../../stores"
     import { getCloudUsers } from "../../utils/cloudSync"
     import { translateText } from "../../utils/language"
     import { DEFAULT_DISPLAY_NAME } from "../../utils/SocketHelper"
@@ -73,6 +73,13 @@
             else activeEdit.set({ type: "show", slide: 0, items: [], showId: user.activeShow.id })
         }
     }
+
+    // KHC Presenter: ProPresenter-style Bible button opens the Bible bin
+    function openBible() {
+        activePage.set("show")
+        activeDrawerTab.set("scripture")
+        if ($drawer.height < 300) drawer.set({ height: 300, stored: null })
+    }
 </script>
 
 {#if users.length}
@@ -110,6 +117,7 @@
     <span>
         <TopButton id="show" />
         <TopButton id="edit" disabled={editDisabled} />
+        <Button title="Bible (Ctrl+Alt+B)" on:click={openBible}><Icon id="scripture" size={1.2} white /><span style="margin-left: 0.4em;">Bible</span></Button>
         <TopButton id="stage" />
     </span>
     <span style="width: var(--navigation-width);justify-content: flex-end;">
