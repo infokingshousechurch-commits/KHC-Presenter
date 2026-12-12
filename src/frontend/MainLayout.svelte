@@ -11,6 +11,7 @@
     import Preview from "./components/output/preview/Preview.svelte"
     import SettingsTabs from "./components/settings/SettingsTabs.svelte"
     import Projects from "./components/show/Projects.svelte"
+    import KhcLibrary from "./components/show/KhcLibrary.svelte"
     import Show from "./components/show/Show.svelte"
     import ShowTools from "./components/show/ShowTools.svelte"
     import StageLayouts from "./components/stage/StageLayouts.svelte"
@@ -41,9 +42,14 @@
         <Resizeable id="leftPanel">
             <div class="left">
                 {#if page === "show"}
-                    {#key $activeProfile}
-                        <Projects />
-                    {/key}
+                    <div class="khc-left">
+                        <KhcLibrary />
+                        <div class="khc-playlists">
+                            {#key $activeProfile}
+                                <Projects />
+                            {/key}
+                        </div>
+                    </div>
                 {:else if page === "edit"}
                     <Navigation />
                 {:else if page === "stage"}
@@ -133,6 +139,20 @@
 </div>
 
 <style>
+    .khc-left {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+    .khc-playlists {
+        flex: 1.3;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
     .column,
     .row {
         display: flex;
