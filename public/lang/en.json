@@ -167,12 +167,12 @@
     },
     "clear": {
         "general": "Clear",
-        "all": "Clear all",
+        "all": "Clear All",
         "background": "Clear background",
-        "slide": "Clear slide",
+        "slide": "Clear Slide",
         "overlays": "Clear overlays",
         "overlay": "Clear specific overlay",
-        "audio": "Clear audio",
+        "audio": "Clear Audio",
         "nextTimer": "Clear next slide timer",
         "timer": "Clear timer",
         "scene": "Clear scene",
@@ -332,7 +332,7 @@
         "recording": "Right click a screen or window to start a recording."
     },
     "remote": {
-        "projects": "Projects",
+        "projects": "Playlists",
         "project": "Project",
         "shows": "Shows",
         "show": "Show",
@@ -424,15 +424,15 @@
         "change_folder": "Choose another location"
     },
     "tabs": {
-        "shows": "Shows",
+        "shows": "Library",
         "shows_info": "A show is made up of slides; it can be a song, presentation, media, scripture, and more.",
         "media": "Media",
-        "overlays": "Overlays",
+        "overlays": "Props",
         "audio": "Audio",
         "effects": "Effects",
-        "scripture": "Scripture",
+        "scripture": "Bible",
         "calendar": "Calendar",
-        "functions": "Functions",
+        "functions": "Macros & Timers",
         "actions": "Actions",
         "live": "Live",
         "timers": "Timers",
@@ -440,7 +440,7 @@
         "scenes": "Scenes",
         "interactions": "Interactions",
         "triggers": "Triggers",
-        "templates": "Templates",
+        "templates": "Themes",
         "web": "Web",
         "search_tip": "Drawer content search"
     },
@@ -1799,7 +1799,7 @@
         "artistUrl": "Artist page"
     },
     "guide_title": {
-        "projects": "Projects",
+        "projects": "Playlists",
         "project": "Project",
         "drawer": "The Drawer",
         "categories": "Categories",
