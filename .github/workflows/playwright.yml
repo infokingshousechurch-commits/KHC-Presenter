@@ -10,7 +10,7 @@ on:
 jobs:
     test:
         # keep timeout low in case it hangs. Should run in well under a minute.
-        timeout-minutes: 10
+        timeout-minutes: 20
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -18,7 +18,9 @@ jobs:
               with:
                   node-version: 22
             - name: Install libraries
-              run: sudo apt-get install libfontconfig1-dev
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libfontconfig1-dev uuid-dev libltc-dev libegl1 libgles2 --fix-missing
             - name: Install dependencies
               run: npm install
             - name: Install Playwright Browsers
