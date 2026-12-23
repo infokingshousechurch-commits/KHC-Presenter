@@ -37,12 +37,12 @@ Nothing below is marked Tested or Verified unless a test result is recorded here
 | 5 | Video playback | Built (inherited) | Play/pause/seek/loop/volume. 4K not tested. |
 | 6 | Audio playback | Built (inherited) | Playlists, fades, output device selection |
 | 7 | Multi-screen outputs | Built (inherited) | Independent outputs, NDI, OMT, transparent output |
-| 8 | Looks | In Progress | Output styles and Scenes cover part of this. A KHC Looks manager is not built. |
+| 8 | Looks | Tested | Built on the Scenes engine, labelled "Looks". 8 KHC Looks (Worship, Preaching, Scripture, Announcements, Video, Altar Call, Closing, Blank Screen) and 3 layer styles are added once and never overwrite edits. Seen in the running app; applying a Look to an output works. Backgrounds and Props per Look still need assigning by the media team. |
 | 9 | Stage display | Built (inherited) | Stage layout designer; browser and second-screen stage |
 | 10 | Props | In Progress | Overlays cover part of this. A dedicated Props manager is not built. |
 | 11 | Messages | In Progress | Overlays and variables cover part of this. A dedicated Messages panel is not built. |
 | 12 | Announcement layer | In Progress | Overlays and timers cover part of this |
-| 13 | Macro builder | Built (inherited) | "Actions": multi-step, triggers, shortcuts, MIDI, REST. KHC example macros not created. |
+| 13 | Macro builder | Tested | Actions engine, labelled "Macros". Example macros START WORSHIP, START PREACHING (clear slide, then Preaching Look) and ALTAR CALL are added. START WORSHIP was run in the app and applied the Worship Look. Lighting cues, Bishop identification and the sermon title are not added yet: they need the lighting setup and Props to exist first. |
 | 14 | Automation engine | Built (inherited) | Action triggers and emitters |
 | 15 | Timeline editor | Built (inherited) | Timeline component present |
 | 16 | Playback markers | Built (inherited) | Media markers present. Trigger coverage not checked. |
@@ -86,6 +86,17 @@ Not changed on purpose: the `Documents/FreeShow` data folder and the package `na
 
 Test results: see the Test results table below.
 
+### 2026-12-23 — Stage 2: Looks and macros (same branch)
+
+Files changed:
+- `src/frontend/utils/khcDefaults.ts` (new): KHC Looks, styles and macros; seeded once, additive only
+- `src/frontend/utils/khcDefaults.test.ts` (new): 5 unit tests
+- `src/frontend/utils/updateSettings.ts`: runs the seeding after settings load; upgrades the old grey default theme on existing installs to KHC purple
+- `public/lang/en.json`: Scenes renamed Looks; Actions tab renamed Macros; "New macro"
+- `src/frontend/components/main/Splash.svelte`, `popups/About.svelte`: KHC Presenter name and motto; About keeps the FreeShow/GPL credit
+
+Found during testing (not fixed yet): the app sends usage analytics to Google Analytics, inherited from FreeShow. This conflicts with offline/privacy goals; recommend turning it off.
+
 ## Test results
 
 | Date | Test | Result |
@@ -93,14 +104,16 @@ Test results: see the Test results table below.
 | 2026-12-23 | `svelte-check`, before vs after the branding change | Pass: 349 errors both times, all pre-existing; none added |
 | 2026-12-23 | `tsc` (electron) on NdiSender/OmtSender | Pass: no errors in changed files |
 | 2026-12-23 | Production frontend build (`vite build`) | Pass: bundle contains "KHC Presenter", the purple theme, and no FreeShow download link |
-| — | Launch the app on Windows/macOS and look at it | Not done yet: needs a church computer or a CI build |
+| 2026-12-23 | Unit tests (`vitest`), whole project | Pass: 203/203, including 5 new KHC tests |
+| 2026-12-23 | `svelte-check` after Stage 2 | Pass: 349 errors, the same as before; none added |
+| 2026-12-23 | Real app launched (Electron on Linux, virtual display): first-run setup, then restart | Pass: title, welcome screen, purple theme; 8 Looks and 3 macros present after restart, no duplicates; START WORSHIP applied the Worship Look |
+| — | Launch on Windows and macOS church computers | Not done yet |
 
 ## Next work (in order)
 
-1. KHC Looks manager (Worship, Preaching, Scripture, Announcements, Video, Altar Call, Closing, Blank)
-2. KHC example macros: START WORSHIP, START PREACHING, ALTAR CALL
-3. KHC service templates (King's Morning Glory and others)
-4. Props and Messages panels
-5. Behringer WING OSC profile, then vMix API integration
-6. DMX / Art-Net output (needs hardware for verification)
-7. Roles and permissions
+1. Turn off Google Analytics (privacy/offline)
+2. KHC service templates (King's Morning Glory and others)
+3. Props and Messages panels; add Bishop identification and sermon title to START PREACHING
+4. Behringer WING OSC profile, then vMix API integration
+5. DMX / Art-Net output (needs hardware for verification)
+6. Roles and permissions
