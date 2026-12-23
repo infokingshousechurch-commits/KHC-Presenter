@@ -9,11 +9,12 @@ export const defaultThemes: { [key: string]: Themes } = {
             size: "1em"
         },
         colors: {
-            primary: "#2a2a2e",
-            "primary-lighter": "#37373c",
-            "primary-darker": "#1e1e21",
-            "primary-darkest": "#141416",
-            text: "#f2f2f2",
+            // KHC brand: royal purple, gold and white
+            primary: "#2e1a52",
+            "primary-lighter": "#3d2669",
+            "primary-darker": "#24143f",
+            "primary-darkest": "#1a0e2e",
+            text: "#ffffff",
             textInvert: "#131313",
             "secondary-text": "#141416",
             secondary: "#D4AF37",
