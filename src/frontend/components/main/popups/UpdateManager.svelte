@@ -9,6 +9,7 @@
     import MaterialButton from "../../inputs/MaterialButton.svelte"
     import MaterialToggleSwitch from "../../inputs/MaterialToggleSwitch.svelte"
     import InputRow from "../../input/InputRow.svelte"
+    import { KHC_RELEASES_URL } from "../../../utils/khcReleases"
     import { registerPopupSubmit } from "../../../utils/popup"
 
     registerPopupSubmit(downloadLatest)
@@ -54,13 +55,12 @@
     function downloadLatest() {
         if (!hasUpdate || !latestVersion) return
 
-        sendMain(Main.URL, "https://github.com/infokingshousechurch-commits/KHC-Presenter/releases")
+        sendMain(Main.URL, KHC_RELEASES_URL)
     }
 
     onMount(checkUpdates)
 
     $: isBeta = $version.includes("-beta")
-    $: versionsMatch = !!latestVersion && $version === latestVersion
 </script>
 
 <div class="settings">
@@ -70,11 +70,9 @@
             <MaterialToggleSwitch label="settings.alert_updates_beta" disabled={isBeta} checked={isBeta ? $alertUpdates : $special.betaVersionAlert} defaultValue={false} on:change={(e) => updateSpecial(e.detail, "betaVersionAlert")} />
         </div>
     </InputRow>
-
-    <MaterialToggleSwitch label="settings.auto_updates" checked={$special.autoUpdates} on:change={(e) => updateSpecial(e.detail, "autoUpdates")} />
 </div>
 
-{#if !loading && !versionsMatch && latestVersion}
+{#if hasUpdate}
     <div class="versions">
         <span class="value">v{$version}</span>
         <span class="label" style="color: var(--secondary);font-weight: bold;">→</span>
@@ -89,7 +87,7 @@
 {:else if !loading && !hasError}
     <div class="versions">
         <span class="label" style="color: var(--secondary);font-weight: bold;">✓</span>
-        <span class="value">v{latestVersion}</span>
+        <span class="value">v{$version}</span>
     </div>
 {/if}
 

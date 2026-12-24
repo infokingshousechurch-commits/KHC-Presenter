@@ -1,10 +1,10 @@
 <script lang="ts">
     import { Main } from "../../../../types/IPC/Main"
     import { sendMain } from "../../../IPC/main"
-    import { activePopup, popupData, special } from "../../../stores"
+    import { activePopup, popupData } from "../../../stores"
     import T from "../../helpers/T.svelte"
-    import HRule from "../../input/HRule.svelte"
     import MaterialButton from "../../inputs/MaterialButton.svelte"
+    import { KHC_RELEASES_URL } from "../../../utils/khcReleases"
     import { registerPopupSubmit } from "../../../utils/popup"
 
     registerPopupSubmit(download)
@@ -12,20 +12,12 @@
     let changelog = ($popupData.changelog || "").replaceAll("\r\n", "<br>").replaceAll("-", "•")
 
     function download() {
-        sendMain(Main.URL, "https://github.com/infokingshousechurch-commits/KHC-Presenter/releases")
+        sendMain(Main.URL, KHC_RELEASES_URL)
 
         activePopup.set(null)
         popupData.set({})
     }
 </script>
-
-{#if $special.autoUpdates}
-    <div class="auto_update">
-        <T id="about.download_auto" />
-    </div>
-
-    <HRule title="setup.or" />
-{/if}
 
 <MaterialButton variant="contained" icon="download" on:click={download}>
     <T id="about.download_latest" />
@@ -37,11 +29,6 @@
 </div>
 
 <style>
-    .auto_update {
-        max-width: 650px;
-        font-size: 0.9em;
-    }
-
     .changelog {
         margin-top: 20px;
         max-height: 300px;

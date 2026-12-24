@@ -1,5 +1,6 @@
 import { get } from "svelte/store"
 import { activePopup, alertUpdates, isDev, popupData, special } from "./../stores"
+import { isNewerVersion, KHC_RELEASES_API } from "./khcReleases"
 
 interface UpdateData {
     latestVersion: string
@@ -8,7 +9,7 @@ interface UpdateData {
 }
 
 export async function getUpdateData(currentVersion: string, includeBeta: boolean): Promise<UpdateData> {
-    const response = await fetch("https://api.github.com/repos/infokingshousechurch-commits/KHC-Presenter/releases", { signal: AbortSignal.timeout(15_000) })
+    const response = await fetch(KHC_RELEASES_API, { signal: AbortSignal.timeout(15_000) })
     const data = await response.json()
 
     const latestAll = data.filter((a: any) => a.draft === false)[0]
@@ -22,7 +23,7 @@ export async function getUpdateData(currentVersion: string, includeBeta: boolean
     return {
         latestVersion,
         changelog,
-        hasUpdate: !!latestVersion && currentVersion !== latestVersion
+        hasUpdate: isNewerVersion(latestVersion, currentVersion)
     }
 }
 
