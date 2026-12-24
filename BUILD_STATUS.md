@@ -97,6 +97,15 @@ Files changed:
 
 Found during testing (not fixed yet): the app sends usage analytics to Google Analytics, inherited from FreeShow. This conflicts with offline/privacy goals; recommend turning it off.
 
+### 2026-12-24 — Stage 3: Google Analytics removed (same branch)
+
+What it was sending: device ID, app version, operating system, every page and tab opened, and every Bible verse and translation displayed.
+
+Files changed:
+- `src/frontend/utils/analytics.ts`: deleted
+- `src/frontend/utils/startup.ts`, `src/frontend/components/helpers/output.ts`, `src/frontend/components/drawer/bible/scripture.ts`: tracking calls removed. Bible attribution text unchanged.
+- `src/frontend/utils/khcPrivacy.test.ts` (new): fails if any analytics or tracking endpoint returns, e.g. after merging FreeShow updates
+
 ## Test results
 
 | Date | Test | Result |
@@ -108,12 +117,13 @@ Found during testing (not fixed yet): the app sends usage analytics to Google An
 | 2026-12-23 | `svelte-check` after Stage 2 | Pass: 349 errors, the same as before; none added |
 | 2026-12-23 | Real app launched (Electron on Linux, virtual display): first-run setup, then restart | Pass: title, welcome screen, purple theme; 8 Looks and 3 macros present after restart, no duplicates; START WORSHIP applied the Worship Look |
 | 2026-12-24 | After merging main (v2.0.0, update fix): unit tests, `svelte-check`, real app fresh install and restart | Pass: 225/225 unit tests; 349 errors, all pre-existing; all 8 Looks and 3 macros present |
+| 2026-12-24 | Analytics removal: unit tests, `svelte-check`, real app run twice | Pass: 226/226; 349 errors, all pre-existing; 0 Google Analytics connections (10 before); Looks and macros still present |
 | — | Launch on Windows and macOS church computers | Not done yet |
 
 ## Next work (in order)
 
-1. Turn off Google Analytics (privacy/offline)
-   - Also: the loading window (`public/loading.html`) still says "FreeShow"
+1. Loading window (`public/loading.html`) still says "FreeShow"
+   - Electron's built-in Chromium still contacts `redirector.gvt1.com` (component updates); consider disabling
 2. KHC service templates (King's Morning Glory and others)
 3. Props and Messages panels; add Bishop identification and sermon title to START PREACHING
 4. Behringer WING OSC profile, then vMix API integration
