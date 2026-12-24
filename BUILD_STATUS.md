@@ -107,11 +107,13 @@ Found during testing (not fixed yet): the app sends usage analytics to Google An
 | 2026-12-23 | Unit tests (`vitest`), whole project | Pass: 203/203, including 5 new KHC tests |
 | 2026-12-23 | `svelte-check` after Stage 2 | Pass: 349 errors, the same as before; none added |
 | 2026-12-23 | Real app launched (Electron on Linux, virtual display): first-run setup, then restart | Pass: title, welcome screen, purple theme; 8 Looks and 3 macros present after restart, no duplicates; START WORSHIP applied the Worship Look |
+| 2026-12-24 | After merging main (v2.0.0, update fix): unit tests, `svelte-check`, real app fresh install and restart | Pass: 225/225 unit tests; 349 errors, all pre-existing; all 8 Looks and 3 macros present |
 | — | Launch on Windows and macOS church computers | Not done yet |
 
 ## Next work (in order)
 
 1. Turn off Google Analytics (privacy/offline)
+   - Also: the loading window (`public/loading.html`) still says "FreeShow"
 2. KHC service templates (King's Morning Glory and others)
 3. Props and Messages panels; add Bishop identification and sermon title to START PREACHING
 4. Behringer WING OSC profile, then vMix API integration
