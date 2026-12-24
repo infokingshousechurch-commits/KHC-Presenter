@@ -103,6 +103,7 @@ import {
 import { checkForUpdates } from "./checkForUpdates"
 import { isMainWindow, startAutosave } from "./common"
 import { setLanguage } from "./language"
+import { seedKhcDefaults } from "./khcDefaults"
 import { startRemoteController } from "./remoteController"
 import { send } from "./request"
 
@@ -183,7 +184,9 @@ export function updateSettings(data: any) {
         // update colors (pre 0.9.2 or 1.4.9)
         const pre092 = currentTheme.colors.secondary?.toLowerCase() === "#e6349c"
         const pre149 = currentTheme.colors.primary?.toLowerCase() === "#292c36"
-        if (data.theme === "default" && (pre092 || pre149)) {
+        // KHC Presenter: replace the old grey default with the KHC purple default
+        const preKhc = currentTheme.colors.primary?.toLowerCase() === "#2a2a2e"
+        if (data.theme === "default" && (pre092 || pre149 || preKhc)) {
             themes.update((a) => {
                 a.default = clone(defaultThemes.default)
                 currentTheme = a.default
@@ -198,6 +201,9 @@ export function updateSettings(data: any) {
     // loadShows(Object.keys(get(shows)))
 
     loaded.set(true)
+
+    // KHC Presenter: add default Looks and example macros (once, never overwriting)
+    seedKhcDefaults()
 
     window.api.send("LOADED")
 }

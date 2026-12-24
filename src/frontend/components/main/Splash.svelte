@@ -47,7 +47,8 @@
 </script>
 
 <Center class="context #splash">
-    <h1>FreeShow</h1>
+    <h1>KHC Presenter</h1>
+    <p style="opacity: 0.85;letter-spacing: 0.08em;">ONE CHURCH | ALL NATIONS | ONE FAMILY | ONE GOD</p>
     <p style="opacity: 0.7;">v{$version}</p>
     {#if $special.splashText}
         <p style="padding-top: 30px">

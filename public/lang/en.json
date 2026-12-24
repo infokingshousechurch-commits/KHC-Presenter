@@ -175,7 +175,7 @@
         "audio": "Clear Audio",
         "nextTimer": "Clear next slide timer",
         "timer": "Clear timer",
-        "scene": "Clear scene",
+        "scene": "Clear Look",
         "drawing": "Clear drawing",
         "search": "Clear search"
     },
@@ -433,11 +433,11 @@
         "scripture": "Bible",
         "calendar": "Calendar",
         "functions": "Macros & Timers",
-        "actions": "Actions",
+        "actions": "Macros",
         "live": "Live",
         "timers": "Timers",
         "variables": "Variables",
-        "scenes": "Scenes",
+        "scenes": "Looks",
         "interactions": "Interactions",
         "triggers": "Triggers",
         "templates": "Themes",
@@ -649,12 +649,12 @@
         "template": "New template",
         "scripture": "New scripture",
         "collection": "New collection",
-        "action": "New action",
+        "action": "New macro",
         "event": "New event",
         "event_action": "New scheduled action",
         "calendar": "New calendar",
         "effect": "New effect",
-        "scene": "New scene",
+        "scene": "New Look",
         "interaction": "New interaction"
     },
     "show": {
@@ -890,7 +890,7 @@
         "start_screen": "Start screen",
         "id_start_effect": "Start effect",
         "id_select_overlay": "Start overlay",
-        "start_scene": "Start scene",
+        "start_scene": "Start Look",
         "toggle_playing_media": "Toggle playing media",
         "change_volume": "Change volume",
         "start_audio_stream": "Start audio stream",
@@ -1057,7 +1057,7 @@
         "item": "Item",
         "items": "Items",
         "slide": "Slide",
-        "scene": "Scene"
+        "scene": "Look"
     },
     "edit": {
         "text": "Text",
